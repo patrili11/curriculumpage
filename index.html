@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Patricia Iliuc — Graphic Designer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream: #f5f0e8;
+      --ink: #1a1814;
+      --sage: #8a9e85;
+      --warm: #c8a97e;
+      --light-sage: #d6e0d3;
+      --muted: #7a766e;
+      --rule: #d4cfc6;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { font-size: 16px; scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--cream);
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      padding: 4rem 5rem 2.5rem;
+      border-bottom: 1px solid var(--rule);
+      gap: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.1s;
+    }
+
+    .header-greeting {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    header h1 {
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 300;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+    }
+
+    header h1 em {
+      font-style: italic;
+      color: var(--sage);
+    }
+
+    .header-contact {
+      text-align: right;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      line-height: 1.9;
+    }
+
+    .header-contact a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .header-contact a:hover { color: var(--sage); }
+
+    /* ─── BIO ─── */
+    .bio-section {
+      padding: 4rem 5rem;
+      border-bottom: 1px solid var(--rule);
+      max-width: 860px;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.3s;
+    }
+
+    .bio-section p {
+      font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+      font-weight: 300;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .bio-section p + p {
+      margin-top: 1.5rem;
+    }
+
+    .bio-section strong {
+      font-weight: 600;
+      font-style: italic;
+    }
+
+    /* ─── GRID SECTIONS ─── */
+    .main-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border-bottom: 1px solid var(--rule);
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.5s;
+    }
+
+    .grid-col {
+      padding: 3rem 2.5rem;
+      border-right: 1px solid var(--rule);
+    }
+
+    .grid-col:last-child { border-right: none; }
+
+    .col-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    /* Education */
+    .edu-item { margin-bottom: 1.8rem; }
+    .edu-item .degree {
+      font-size: 0.78rem;
+      font-family: 'DM Mono', monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      font-weight: 400;
+      margin-bottom: 0.3rem;
+    }
+    .edu-item .detail {
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Events */
+    .event-item { margin-bottom: 1.8rem; }
+    .event-year {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      color: var(--warm);
+      letter-spacing: 0.15em;
+      margin-bottom: 0.3rem;
+    }
+    .event-name {
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Experience */
+    .exp-item { margin-bottom: 1.8rem; }
+    .exp-company {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 0.2rem;
+    }
+    .exp-period {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* Languages */
+    .lang-item { margin-bottom: 1.4rem; }
+    .lang-name {
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--ink);
+      margin-bottom: 0.15rem;
+    }
+    .lang-level {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Skills */
+    .skill-group { margin-bottom: 1.8rem; }
+    .skill-group-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 0.6rem;
+    }
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+    }
+    .skill-tag {
+      font-size: 0.78rem;
+      font-style: italic;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .skill-tag::after { content: ','; }
+    .skill-tag:last-child::after { content: ''; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      padding: 2rem 5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.7s;
+    }
+
+    .footer-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    .footer-socials {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    /* ─── ACCENT BAR ─── */
+    .accent-bar {
+      height: 3px;
+      background: linear-gradient(90deg, var(--sage) 0%, var(--warm) 60%, transparent 100%);
+      width: 100%;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      header, .bio-section, footer {
+        padding-left: 2rem;
+        padding-right: 2rem;
+      }
+      header { grid-template-columns: 1fr; }
+      .header-contact { text-align: left; }
+
+      .main-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .grid-col {
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+        padding: 2rem;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="accent-bar"></div>
+
+  <header>
+    <div>
+      <p class="header-greeting">Hi, my name is</p>
+      <h1>Patricia <em>Iliuc</em></h1>
+    </div>
+    <div class="header-contact">
+      <a href="mailto:patricia.iliuc94@gmail.com">patricia.iliuc94@gmail.com</a><br>
+      +34 643 659 228<br>
+      Patricia Iliuc
+    </div>
+  </header>
+
+  <section class="bio-section">
+    <p>I'm a <strong>multilingual, multidisciplinary graphic designer</strong> and <strong>design lead</strong>. With a <strong>fine arts foundation</strong>, I focus on <strong>strong long-term, meaningful impact</strong> within every business I work for. <strong>Moving fast without sacrificing taste</strong>, I always approach design as a system where beauty, clarity and emotion coexist.</p>
+    <p>My work centers on <strong>clean execution</strong>, with a particular emphasis on <strong>translating complex ideas</strong> into <strong>clear and compelling visual stories</strong>. My history shows that <strong>I thrive in ambitious, collaborative environments</strong> which value craft and <strong>design that truly matters</strong>.</p>
+  </section>
+
+  <div class="main-grid">
+
+    <!-- EDUCATION -->
+    <div class="grid-col">
+      <p class="col-label">Education</p>
+
+      <div class="edu-item">
+        <p class="degree">Erasmus+</p>
+        <p class="detail">Graphic Design, EASDO, Alicante, Spain</p>
+      </div>
+      <div class="edu-item">
+        <p class="degree">Master's Degree</p>
+        <p class="detail">Graphic Design, FAD, UVT, Timisoara, Romania</p>
+      </div>
+      <div class="edu-item">
+        <p class="degree">Bachelor's Degree</p>
+        <p class="detail">Fine Arts, FAD, UVT, Timisoara, Romania</p>
+      </div>
+      <div class="edu-item">
+        <p class="degree">Pedagogical Studies</p>
+        <p class="detail">FAD, UVT, Timisoara, Romania</p>
+      </div>
+    </div>
+
+    <!-- EVENTS -->
+    <div class="grid-col">
+      <p class="col-label">Events</p>
+
+      <div class="event-item">
+        <p class="event-year">2018</p>
+        <p class="event-name">1st Prize Winner of Fotomaratón "Orihuela y sus historias", EASDO</p>
+      </div>
+      <div class="event-item">
+        <p class="event-name">Spot at Murales de San Isidro, Ayuntamiento Orihuela, Alicante</p>
+      </div>
+      <div class="event-item">
+        <p class="event-year">2016</p>
+        <p class="event-name">International biennal of miniature photography "With &amp; Without"</p>
+      </div>
+      <div class="event-item">
+        <p class="event-name">International biennal of miniature art</p>
+      </div>
+      <div class="event-item">
+        <p class="event-year">2012</p>
+        <p class="event-name">Romanian National Olympics of Visual Art, Architecture and Art History</p>
+      </div>
+    </div>
+
+    <!-- EXPERIENCE -->
+    <div class="grid-col">
+      <p class="col-label">Experience</p>
+
+      <div class="exp-item">
+        <p class="exp-company">Kemiex</p>
+        <p class="exp-period">2024 – 2025</p>
+      </div>
+      <div class="exp-item">
+        <p class="exp-company">Domestika</p>
+        <p class="exp-period">2020 – Present</p>
+      </div>
+      <div class="exp-item">
+        <p class="exp-company">Suc Estudio</p>
+        <p class="exp-period">2020 – 2020</p>
+      </div>
+      <div class="exp-item">
+        <p class="exp-company">Grupo Enfoca</p>
+        <p class="exp-period">2018 – 2019</p>
+      </div>
+      <div class="exp-item">
+        <p class="exp-company">Freelance</p>
+        <p class="exp-period">2016 – Present</p>
+      </div>
+    </div>
+
+    <!-- LANGUAGES -->
+    <div class="grid-col">
+      <p class="col-label">Languages</p>
+
+      <div class="lang-item">
+        <p class="lang-name">Romanian</p>
+        <p class="lang-level">Native</p>
+      </div>
+      <div class="lang-item">
+        <p class="lang-name">English</p>
+        <p class="lang-level">Fluent</p>
+      </div>
+      <div class="lang-item">
+        <p class="lang-name">Spanish</p>
+        <p class="lang-level">Fluent</p>
+      </div>
+      <div class="lang-item">
+        <p class="lang-name">Italian</p>
+        <p class="lang-level">Intermediate</p>
+      </div>
+    </div>
+
+    <!-- SKILLS -->
+    <div class="grid-col">
+      <p class="col-label">Skills</p>
+
+      <div class="skill-group">
+        <p class="skill-group-title">Adobe Creative Cloud</p>
+        <div class="skill-tags">
+          <span class="skill-tag">Photoshop</span>
+          <span class="skill-tag">Illustrator</span>
+          <span class="skill-tag">InDesign</span>
+          <span class="skill-tag">XD</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <p class="skill-group-title">Photography &amp; Video</p>
+        <div class="skill-tags">
+          <span class="skill-tag">After Effects</span>
+          <span class="skill-tag">Premiere Pro</span>
+          <span class="skill-tag">Lightroom</span>
+          <span class="skill-tag">Filming &amp; Editing</span>
+          <span class="skill-tag">Set Design</span>
+          <span class="skill-tag">CapCut</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <p class="skill-group-title">Online Tools</p>
+        <div class="skill-tags">
+          <span class="skill-tag">WordPress</span>
+          <span class="skill-tag">Squarespace</span>
+          <span class="skill-tag">Mailchimp</span>
+          <span class="skill-tag">Customer.io</span>
+          <span class="skill-tag">Iterable</span>
+          <span class="skill-tag">Canva</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <p class="skill-group-title">Additional Expertise</p>
+        <div class="skill-tags">
+          <span class="skill-tag">Figma</span>
+          <span class="skill-tag">HTML/CSS</span>
+          <span class="skill-tag">Blender</span>
+          <span class="skill-tag">Midjourney</span>
+          <span class="skill-tag">Runway</span>
+          <span class="skill-tag">Firefly</span>
+          <span class="skill-tag">ChatGPT</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <span class="footer-mark">Patricia Iliuc, Graphic Designer</span>
+    <span class="footer-socials">Barcelona &nbsp;·&nbsp; patricia.iliuc94@gmail.com</span>
+  </footer>
+
+</body>
+</html>
